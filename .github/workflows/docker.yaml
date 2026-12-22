@@ -44,7 +44,16 @@ jobs:
         build-mount-path: '/var/lib/docker/'
 
     - name: Restart docker
-      run: sudo service docker restart
+      run: |
+        # ubuntu-latest 已切到 Docker 29 + containerd snapshotter。
+        # maximize-build-space 只挂载了 /var/lib/docker，镜像层实际写在根分区的 /var/lib/containerd，
+        # 根分区被占满后会出现 no space left on device。
+        echo '{"features":{"containerd-snapshotter":false}}' | sudo tee /etc/docker/daemon.json
+        sudo service docker restart
+        docker info -f 'Storage Driver: {{.Driver}}'
+        echo "=============================================================================="
+        df -hT
+        echo "=============================================================================="
 
     - name: Free up disk space complete
       run: |
@@ -55,9 +64,6 @@ jobs:
 
     - name: Checkout Code
       uses: actions/checkout@v4
-
-    - name: Docker Setup Buildx
-      uses: docker/setup-buildx-action@v3
 
     - name: Build and push image Aliyun
       env:
