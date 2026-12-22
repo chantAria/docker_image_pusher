@@ -12,6 +12,10 @@ env:
   ALIYUN_REGISTRY_USER: "${{ secrets.ALIYUN_REGISTRY_USER }}"
   ALIYUN_REGISTRY_PASSWORD: "${{ secrets.ALIYUN_REGISTRY_PASSWORD }}"
 
+permissions:
+  contents: read
+  packages: read
+
 jobs:
 
   build:
@@ -56,8 +60,34 @@ jobs:
       uses: docker/setup-buildx-action@v3
 
     - name: Build and push image Aliyun
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        GITHUB_ACTOR: ${{ github.actor }}
       run: |
         docker login -u $ALIYUN_REGISTRY_USER -p $ALIYUN_REGISTRY_PASSWORD $ALIYUN_REGISTRY
+        # GHCR 匿名拉取容易触发 44000/minute 限流，登录后走独立配额
+        if [ -n "$GITHUB_TOKEN" ]; then
+            echo "$GITHUB_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin || echo "GHCR login failed, continue anonymously"
+        fi
+        pull_image() {
+            local line="$1"
+            local attempt=1
+            local max_attempts=5
+            while true; do
+                echo "docker pull $line (attempt ${attempt}/${max_attempts})"
+                if docker pull $line; then
+                    return 0
+                fi
+                if [ "$attempt" -ge "$max_attempts" ]; then
+                    echo "docker pull failed after ${max_attempts} attempts: $line"
+                    return 1
+                fi
+                sleep_seconds=$((attempt * 5))
+                echo "docker pull failed, retrying in ${sleep_seconds}s..."
+                sleep "$sleep_seconds"
+                attempt=$((attempt + 1))
+            done
+        }
         # 数据预处理,判断镜像是否重名
         declare -A duplicate_images
         declare -A temp_map
@@ -106,8 +136,7 @@ jobs:
                 continue
             fi
         
-            echo "docker pull $line"
-            docker pull $line
+            pull_image "$line"
             platform=$(echo "$line" | awk -F'--platform[ =]' '{if (NF>1) print $2}' | awk '{print $1}')
             echo "platform is $platform"
             # 如果存在架构信息 将架构信息拼到镜像名称前面
