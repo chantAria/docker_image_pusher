@@ -1,4 +1,4 @@
-docker.io/homebridge/homebridge:2026-12-22
+#docker.io/homebridge/homebridge:2026-12-22
 #node:20.18.3-alpine3.21
 #xhofe/alist:v3.42.0
 #gogs/gogs:0.13.2
@@ -8,6 +8,7 @@ docker.io/homebridge/homebridge:2026-12-22
 #homeassistant/home-assistant:2025.2.5
 #ghcr.io/immich-app/immich-server:v4.0.1
 #ghcr.io/immich-app/immich-machine-learning:v4.0.1
+ghcr.io/immich-app/immich-machine-learning:v4.0.1-rocm
 #ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade
 #docker.io/valkey/valkey:9
 #grafana/grafana:13.4.1
