@@ -8,7 +8,7 @@
 #homeassistant/home-assistant:2025.2.5
 #ghcr.io/immich-app/immich-server:v4.0.1
 #ghcr.io/immich-app/immich-machine-learning:v4.0.1
-ghcr.io/immich-app/immich-machine-learning:v4.0.1-rocm
+#ghcr.io/immich-app/immich-machine-learning:v4.0.1-rocm
 #ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade
 #docker.io/valkey/valkey:9
 #grafana/grafana:13.4.1
@@ -18,5 +18,5 @@ ghcr.io/immich-app/immich-machine-learning:v4.0.1-rocm
 #quay.io/prometheuscommunity/smartctl-exporter:v0.15.0
 #redis:8.8.0-alpine3.23
 #rabbitmq:4.3.2-management
-
 #docker.io/redis:6.2-alpine@sha256:148bb5411c184abd288d9aaed139c98123eeb8824c5d3fce03cf721db58066d8
+ghcr.io/jellyfin/jellyfin:12.4
