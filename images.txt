@@ -27,5 +27,6 @@
 #ghcr.io/blakeblackshear/frigate:0.18.4
 #docker.io/library/python:3.11
 #ghcr.io/astral-sh/uv:0.10.4
-docker.io/library/postgres:17
-docker.io/postgrest/postgrest:v14.1
+#docker.io/library/postgres:17
+#docker.io/postgrest/postgrest:v14.1
+ghcr.io/dani-garcia/vaultwarden:1.38.0
