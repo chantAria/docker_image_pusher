@@ -31,4 +31,5 @@
 #docker.io/postgrest/postgrest:v14.1
 #ghcr.io/dani-garcia/vaultwarden:1.38.0
 #ghcr.io/home-assistant/home-assistant:2026.12.4
-ghcr.io/alistgo/alist:v3.70.0
+#ghcr.io/alistgo/alist:v3.70.0
+ghcr.io/matter-js/matterjs-server:1.6.2
