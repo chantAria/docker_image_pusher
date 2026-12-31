@@ -29,4 +29,5 @@
 #ghcr.io/astral-sh/uv:0.10.4
 #docker.io/library/postgres:17
 #docker.io/postgrest/postgrest:v14.1
-ghcr.io/dani-garcia/vaultwarden:1.38.0
+#ghcr.io/dani-garcia/vaultwarden:1.38.0
+ghcr.io/home-assistant/home-assistant:2026.12.4
