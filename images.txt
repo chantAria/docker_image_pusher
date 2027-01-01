@@ -33,4 +33,5 @@
 #ghcr.io/home-assistant/home-assistant:2026.12.4
 #ghcr.io/alistgo/alist:v3.70.0
 #ghcr.io/matter-js/matterjs-server:1.6.2
-ghcr.io/alistgo/alist:v3.70.0-aria2
+#ghcr.io/alistgo/alist:v3.70.0-aria2
+docker.io/linuxserver/pairdrop:v1.11.3-ls153
