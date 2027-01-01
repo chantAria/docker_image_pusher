@@ -34,4 +34,5 @@
 #ghcr.io/alistgo/alist:v3.70.0
 #ghcr.io/matter-js/matterjs-server:1.6.2
 #ghcr.io/alistgo/alist:v3.70.0-aria2
-docker.io/linuxserver/pairdrop:v1.11.3-ls153
+#docker.io/linuxserver/pairdrop:v1.11.3-ls153
+docker.io/binwiederhier/ntfy:v2.41.0
